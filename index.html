@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소리로 만나는 생물다양성 - 우리 주변의 새 친구들</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 71%);
+            animation: shimmer 4s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .hero-title {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            position: relative;
+            animation: fadeInDown 1s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            position: relative;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .bird-icons {
+            font-size: 4em;
+            margin: 30px 0;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .bird-icon {
+            animation: bounce 2s infinite;
+            animation-delay: var(--delay);
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+        
+        .project-intro {
+            padding: 50px 40px;
+            background: #f8f9fa;
+            text-align: center;
+        }
+        
+        .project-intro h2 {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .project-description {
+            color: #555;
+            font-size: 1.2em;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .feature-title {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .feature-text {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .birds-section {
+            padding: 50px 40px;
+            background: white;
+        }
+        
+        .birds-title {
+            text-align: center;
+            color: #764ba2;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+        }
+        
+        .birds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .bird-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .bird-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .bird-card-header {
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bird-card:nth-child(1) .bird-card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .bird-card:nth-child(2) .bird-card-header {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b6b 100%);
+        }
+        
+        .bird-card:nth-child(3) .bird-card-header {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+        }
+        
+        .bird-card-emoji {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .bird-card-title {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        
+        .bird-card-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1em;
+        }
+        
+        .bird-card-body {
+            padding: 30px;
+            background: white;
+        }
+        
+        .bird-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .bird-features li {
+            padding: 8px 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .bird-features li::before {
+            content: "✓";
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .bird-sound {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .bird-sound-label {
+            color: #888;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        
+        .bird-sound-text {
+            color: #ff6b6b;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .bird-link {
+            display: inline-block;
+            width: 100%;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .bird-card:nth-child(2) .bird-link {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b6b 100%);
+        }
+        
+        .bird-card:nth-child(3) .bird-link {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+        }
+        
+        .bird-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .footer-title {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .footer-text {
+            color: #666;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .sound-wave {
+            display: inline-block;
+            animation: soundWave 1.5s infinite;
+            animation-delay: var(--delay);
+        }
+        
+        @keyframes soundWave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.5); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2em;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2em;
+            }
+            
+            .birds-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1 class="hero-title">🎵 소리로 만나는 생물다양성 🎵</h1>
+            <p class="hero-subtitle">우리 주변에서 만날 수 있는 새 친구들의 특별한 이야기</p>
+            <div class="bird-icons">
+                <span class="bird-icon" style="--delay: 0s;">🐦</span>
+                <span class="bird-icon" style="--delay: 0.3s;">🧡</span>
+                <span class="bird-icon" style="--delay: 0.6s;">💎</span>
+            </div>
+        </div>
+        
+        <!-- Project Introduction -->
+        <div class="project-intro">
+            <h2>👂 귀 기울여 들어보세요!</h2>
+            <p class="project-description">
+                우리가 매일 지나치는 공원과 숲, 강가에는 특별한 친구들이 살고 있어요.<br>
+                박새, 딱새, 물총새 - 이 세 친구들은 각자만의 독특한 소리로 우리와 대화하고 있답니다.<br>
+                지금부터 이 새들의 놀라운 비밀과 그들만의 특별한 언어를 함께 배워볼까요?
+            </p>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🔊</div>
+                    <div class="feature-title">독특한 소리</div>
+                    <div class="feature-text">각 새마다 특별한 의미를 담은 고유한 소리를 내요</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎬</div>
+                    <div class="feature-title">생생한 영상</div>
+                    <div class="feature-text">실제 새들의 모습을 영상으로 만나볼 수 있어요</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <div class="feature-title">재미있는 학습</div>
+                    <div class="feature-text">새들의 비밀과 특징을 쉽고 재미있게 배워요</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Birds Section -->
+        <div class="birds-section">
+            <h2 class="birds-title">🌟 우리의 새 친구들을 만나보세요! 🌟</h2>
+            
+            <div class="birds-grid">
+                <!-- 박새 Card -->
+                <div class="bird-card">
+                    <div class="bird-card-header">
+                        <div class="bird-card-emoji">🐦</div>
+                        <h3 class="bird-card-title">박새</h3>
+                        <p class="bird-card-subtitle">도시의 넥타이 신사</p>
+                    </div>
+                    <div class="bird-card-body">
+                        <ul class="bird-features">
+                            <li>하얀 뺨과 검은 넥타이가 특징</li>
+                            <li>언어의 마술사 - 문장을 만들어요!</li>
+                            <li>도시 소음을 피해 고음으로 노래</li>
+                            <li>발로 씨앗을 잡고 먹는 도구 사용</li>
+                        </ul>
+                        <div class="bird-sound">
+                            <div class="bird-sound-label">대표 소리</div>
+                            <div class="bird-sound-text">
+                                "치치치치!" "삐이-삐-!"
+                            </div>
+                        </div>
+                        <a href="Great-Tit.html" class="bird-link">
+                            박새 이야기 들으러 가기 →
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 딱새 Card -->
+                <div class="bird-card">
+                    <div class="bird-card-header">
+                        <div class="bird-card-emoji">🧡</div>
+                        <h3 class="bird-card-title">딱새</h3>
+                        <p class="bird-card-subtitle">꼬리를 흔드는 파수꾼</p>
+                    </div>
+                    <div class="bird-card-body">
+                        <ul class="bird-features">
+                            <li>수컷은 주황색, 암컷은 갈색</li>
+                            <li>위험할 때 꼬리를 까딱까딱</li>
+                            <li>봄에는 아름다운 노래도 불러요</li>
+                            <li>세상에서 가장 바쁜 부모님</li>
+                        </ul>
+                        <div class="bird-sound">
+                            <div class="bird-sound-label">대표 소리</div>
+                            <div class="bird-sound-text">
+                                "딱! 딱!"
+                            </div>
+                        </div>
+                        <a href="Daurian-Redstart.html" class="bird-link">
+                            딱새 이야기 들으러 가기 →
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 물총새 Card -->
+                <div class="bird-card">
+                    <div class="bird-card-header">
+                        <div class="bird-card-emoji">💎</div>
+                        <h3 class="bird-card-title">물총새</h3>
+                        <p class="bird-card-subtitle">날아다니는 보석</p>
+                    </div>
+                    <div class="bird-card-body">
+                        <ul class="bird-features">
+                            <li>청록색 깃털이 보석처럼 반짝</li>
+                            <li>빛의 굴절을 계산하는 사냥꾼</li>
+                            <li>노래 대신 "퐁!" 소리가 특징</li>
+                            <li>땅속 굴에 집을 지어요</li>
+                        </ul>
+                        <div class="bird-sound">
+                            <div class="bird-sound-label">대표 소리</div>
+                            <div class="bird-sound-text">
+                                "찌잇-!" "퐁!"
+                            </div>
+                        </div>
+                        <a href="Common-Kingfisher.html" class="bird-link">
+                            물총새 이야기 들으러 가기 →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <h3 class="footer-title">
+                <span class="sound-wave" style="--delay: 0s;">♪</span>
+                <span class="sound-wave" style="--delay: 0.1s;">♫</span>
+                <span class="sound-wave" style="--delay: 0.2s;">♪</span>
+                새들의 소리에 귀 기울여보세요
+                <span class="sound-wave" style="--delay: 0.3s;">♪</span>
+                <span class="sound-wave" style="--delay: 0.4s;">♫</span>
+                <span class="sound-wave" style="--delay: 0.5s;">♪</span>
+            </h3>
+            <p class="footer-text">
+                다음에 밖에 나가면, 주변에서 들리는 새소리에 귀를 기울여보세요.<br>
+                어쩌면 박새가 "치치치치!" 하고 친구들을 부르고 있을지도,<br>
+                딱새가 "딱! 딱!" 하고 경계 신호를 보내고 있을지도,<br>
+                물총새가 "퐁!" 하고 물고기를 잡고 있을지도 몰라요!<br><br>
+                <strong>자연은 언제나 우리와 함께 대화하고 있답니다.</strong>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
